@@ -7,6 +7,7 @@
   <meta name="description" content="Independent research on how models learn the dynamics of living and physical systems from observation, and when such models can guide intervention.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
 
@@ -24,120 +25,101 @@
 </nav>
 
 <main>
+<div class="story" id="story">
+  <div class="stage" id="scene" data-pond="off">
+    <canvas id="pond" aria-hidden="true"></canvas>
+    <canvas id="air" role="img" aria-label="A pixel art descent from the clouds, over fields and a river, to a person reading beside a pond."></canvas>
+    <canvas id="inner" role="img" aria-label="Inside a fish of the pond: red blood cells flow past a tissue cell with its nucleus."></canvas>
+    <canvas id="deep" role="img" aria-label="Inside the nucleus: RNA polymerase moves along a strand of DNA while other molecules drift and bind."></canvas>
+    <div class="places" role="group" aria-label="Places"><button type="button" data-go="sky">Sky</button><button type="button" data-go="land">Land</button><button type="button" data-go="meadow">Meadow</button><button type="button" data-go="pond">Pond</button><button type="button" data-go="cell">Cell</button><button type="button" data-go="dna">DNA</button></div>
+  </div>
+  <div class="legs">
+    <section class="part"><div class="title"><h1>Learning the dynamics<span>of living and physical systems</span></h1>
+      <p>Applied Worlds is an independent research project on world models: models that learn how a system changes over time from observations of it.</p></div></section>
 
-<!-- One object stays on screen and changes as the story moves on (worlds.js). -->
-<div class="story">
-  <div class="track"><canvas id="world" role="img" aria-label="One object made of lines. It begins as a single line, becomes a surface, then closes into a volume with waves moving across it."></canvas></div>
+    <section class="part"><div><div class="card"><h2>Weather and climate</h2>
+      <p>The atmosphere obeys known equations, but it is chaotic: small errors in the initial state grow with lead time. A forecast is therefore best expressed as a probability distribution over future states.</p>
+      <dl class="facts"><dt class="x">State</dt><dd class="x">Temperature, pressure, wind, humidity</dd><dt class="x">Observation</dt><dd class="x">Weather stations, radiosondes, satellites</dd><dt class="x">Forcing</dt><dd class="x">Greenhouse gases, aerosols</dd><dt>Models</dt><dd>Diffusion models for ensemble forecasts</dd></dl></div></div></section>
 
-  <section class="chapter first" data-shape="open">
-    <div>
-      <h1>Learning the dynamics of living and physical systems</h1>
-      <p>Applied Worlds studies how models learn the dynamics of a system from observation, and when such models are reliable enough to guide intervention.</p>
-    </div>
-  </section>
+    <section class="part right"><div><div class="card"><h2>Earth observation</h2>
+      <p>Satellites image the land at irregular intervals, with different sensors and often through cloud. The task is to learn a representation of the surface that is consistent across sensors and dates.</p>
+      <dl class="facts"><dt class="x">State</dt><dd class="x">Vegetation, soil moisture, surface water</dd><dt class="x">Observation</dt><dd class="x">Optical and radar images</dd><dt class="x">Action</dt><dd class="x">Irrigation, harvest, construction</dd><dt>Models</dt><dd>Joint-embedding predictive architectures (JEPA)</dd></dl></div></div></section>
 
-  <section class="chapter single" data-shape="line" id="line">
-    <div>
-      <div class="dim">One dimension</div>
-      <h2>Time series</h2>
-      <p>A sensor records one quantity over time, such as cardiac voltage or motor vibration. The state of the system that produced it is not observed directly.</p>
-      <p class="ask"><b>Research question</b>How much of a system's state can be recovered from a single observed variable?</p>
-    </div>
-  </section>
+    <section class="part"><div><div class="card"><h2>Physical scenes and embodied agents</h2>
+      <p>An agent perceives a scene, acts in it, and so changes what it will perceive next. A model that predicts the scene for a given action lets the agent evaluate a plan before carrying it out.</p>
+      <dl class="facts"><dt class="x">State</dt><dd class="x">Geometry, pose, motion, contact</dd><dt class="x">Observation</dt><dd class="x">Video, depth, touch</dd><dt class="x">Action</dt><dd class="x">Locomotion, manipulation</dd><dt>Models</dt><dd>Video and 3D world models, vision-language-action models</dd></dl></div></div></section>
 
-  <section class="chapter" data-shape="surface" id="surface">
-    <div>
-      <div class="dim">Two dimensions</div>
-      <h2>Images and video</h2>
-      <p>An image samples a spatial field at one moment, and a video samples it over time. Spatial structure becomes visible, together with the local interactions that drive change.</p>
-      <p class="ask"><b>Research question</b>Does predicting future frames identify the causes of change, or only statistical regularities?</p>
-    </div>
-  </section>
+    <section class="part right" id="hidden"><div><div class="card"><h2>Latent state and imagination</h2><p id="say" aria-live="polite">Only part of a system is observed at any moment. The water, leaves and fish of this pond are simulated, and a fish that passes under a leaf is no longer seen.</p>
+      <div class="modes" role="group" aria-label="View"><button type="button" data-mode="observe">Observe</button><button type="button" data-mode="predict">Predict</button><button type="button" data-mode="act">Intervene</button></div>
+      <dl class="facts"><dt>Models</dt><dd>Latent world models, model-based planning</dd></dl></div></div></section>
 
-  <section class="chapter" data-shape="volume" id="volume">
-    <div>
-      <div class="dim">Three dimensions</div>
-      <h2>Scenes and volumes</h2>
-      <p>Only part of a three-dimensional scene is visible from any viewpoint. A model must estimate what is occluded and represent its uncertainty about how the scene will evolve.</p>
-      <p class="ask"><b>Research question</b>Do simulated futures reproduce the variability of the real system?</p>
-    </div>
-  </section>
+    <section class="part"><div><div class="card"><h2>Virtual cells</h2>
+      <p>Single-cell sequencing destroys the cell it measures, so no cell is sequenced both before and after a perturbation. The response has to be inferred by comparing populations of cells.</p>
+      <p class="hint">Select a point in the cell to send a signal to its nucleus.</p>
+      <dl class="facts"><dt class="x">State</dt><dd class="x">Gene expression, protein levels, signaling</dd><dt class="x">Observation</dt><dd class="x">Single-cell sequencing, microscopy</dd><dt class="x">Action</dt><dd class="x">Gene knockout, drug</dd><dt>Models</dt><dd>Perturbation models</dd></dl></div></div></section>
 
-  <section class="chapter" data-shape="rules" id="rules">
-    <div>
-      <h2>Two domains of study</h2>
-      <div class="choice" role="group" aria-label="Choose a domain">
-        <button type="button" data-rule="0" aria-pressed="true">Living systems</button>
-        <button type="button" data-rule="1" aria-pressed="false">Physical systems</button>
-      </div>
-      <p data-for="0">In excitable tissue such as cardiac muscle, a cell that has fired must recover before it can fire again. Waves that collide therefore annihilate.</p>
-      <p data-for="1" hidden>In a linear medium, waves superpose. Waves that collide therefore pass through one another.</p>
-      <p class="ask"><b>Research question</b>Given the same geometry and the same stimulus, can a model infer which law is at work?</p>
-      <p class="source" data-for="0">Simulation: Barkley model of an excitable medium.</p>
-      <p class="source" data-for="1" hidden>Simulation: linear wave equation with light damping.</p>
-    </div>
-  </section>
-
-  <section class="chapter single reduce" data-shape="one" id="one">
-    <div>
-      <h2>Formulation</h2>
-      <p class="eq"><span><i>x</i><sub><i>t</i>+1</sub> = <i>f</i> (<i>x<sub>t</sub></i>, <i>a<sub>t</sub></i>)</span><span><i>y<sub>t</sub></i> = <i>g</i> (<i>x<sub>t</sub></i>)</span></p>
-      <p>The state <i>x</i> evolves under dynamics <i>f</i> and actions <i>a</i>. Only the observations <i>y</i> are available. Noise is omitted for clarity.</p>
-      <dl class="parts">
-        <div><dt>Observation</dt><dd>A partial view of the state, as recorded by sensors.</dd></div>
-        <div><dt>Dynamics</dt><dd>How the state changes from one step to the next.</dd></div>
-        <div><dt>Causality</dt><dd>How the next state would differ under another action.</dd></div>
-        <div><dt>Control</dt><dd>The choice of actions that lead to a desired state.</dd></div>
-        <div><dt>Embodiment</dt><dd>Observing and acting from within the system being learned.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="chapter" data-shape="act" id="act">
-    <div>
-      <h2>Evaluation</h2>
-      <p>A learned model is assessed on three capabilities.</p>
-      <dl class="four">
-        <dt>Explanation</dt><dd>Attribute an observed change to its cause.</dd>
-        <dt>Simulation</dt><dd>Generate futures that match the variability of the real system.</dd>
-        <dt>Intervention</dt><dd>Select actions whose real outcomes agree with the predicted ones.</dd>
-      </dl>
-      <p class="source">Select any point on the figure to apply a stimulus.</p>
-    </div>
-  </section>
-
-  <div class="marks" role="navigation" aria-label="Views">
-    <a href="#line" data-goto="line">1D Time series</a>
-    <a href="#surface" data-goto="surface">2D Images</a>
-    <a href="#volume" data-goto="volume">3D Scenes</a>
+    <section class="part right" id="last"><div><div class="card"><h2>Biomolecules</h2>
+      <p>Biomolecules are in constant thermal motion and occupy an ensemble of conformations, not one fixed structure. Shown here is RNA polymerase transcribing a gene.</p>
+      <dl class="facts"><dt class="x">State</dt><dd class="x">Positions of atoms</dd><dt class="x">Observation</dt><dd class="x">Cryo-electron microscopy, X-ray crystallography</dd><dt class="x">Action</dt><dd class="x">Mutation, ligand binding</dd><dt>Models</dt><dd>Diffusion models of structure and ensembles</dd></dl></div></div></section>
   </div>
 </div>
 
-<section class="after" id="related">
-  <div class="container">
-    <h2>Related work</h2>
-    <p class="lead">The formulation connects four active research areas. Each concentrates on a different component. In each, recent work questions whether benchmark performance shows that the underlying dynamics have been learned.</p>
-    <table class="related">
-      <thead><tr><th>Area</th><th>Component studied</th><th>Representative work</th><th>Limitation reported</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Joint-embedding predictive architectures (JEPA)</th><td data-l="Component studied">Dynamics <i>f</i> in a learned latent state</td><td data-l="Representative work"><a href="https://arxiv.org/abs/2301.08243">Assran et al., 2023</a>; <a href="https://arxiv.org/abs/2506.09985">Assran et al., 2025</a></td><td data-l="Limitation reported">On common prediction metrics, repeating the latest observation already scores highly (<a href="https://arxiv.org/abs/2611.39709">Surazhsky et al., 2026</a>).</td></tr>
-        <tr><th scope="row">Vision-language-action models (VLA)</th><td data-l="Component studied">Choice of action <i>a</i> from observation <i>y</i> and an instruction</td><td data-l="Representative work"><a href="https://arxiv.org/abs/2307.15818">Brohan et al., 2023</a>; <a href="https://arxiv.org/abs/2504.16054">Physical Intelligence, 2025</a></td><td data-l="Limitation reported">Task success rate does not separate semantic matching from physical generalization (<a href="https://arxiv.org/abs/2606.30686">Chen et al., 2026</a>).</td></tr>
-        <tr><th scope="row">Virtual cell models</th><td data-l="Component studied">Effect of an intervention <i>a</i> on a cellular state <i>x</i></td><td data-l="Representative work"><a href="https://arxiv.org/abs/2409.11654">Bunne et al., 2024</a>; <a href="https://doi.org/10.1038/s41587-023-01905-6">Roohani et al., 2023</a></td><td data-l="Limitation reported">Seven deep learning models did not outperform simple baselines in predicting perturbation effects (<a href="https://doi.org/10.1038/s41592-025-02772-6">Ahlmann-Eltze et al., 2025</a>).</td></tr>
-        <tr><th scope="row">Generative and 3D world models</th><td data-l="Component studied">Scene state <i>x</i> and observation function <i>g</i></td><td data-l="Representative work"><a href="https://doi.org/10.1145/3592433">Kerbl et al., 2023</a>; <a href="https://arxiv.org/abs/2405.12399">Alonso et al., 2024</a></td><td data-l="Limitation reported">Video diffusion models did not extrapolate physical laws beyond the training distribution (<a href="https://arxiv.org/abs/2411.02385">Kang et al., 2024</a>).</td></tr>
-      </tbody>
-    </table>
-    <p class="ask"><b>Shared research question</b>What evidence is sufficient to show that a model has learned the dynamics of a system, and not only the statistics of its benchmark?</p>
-  </div>
-</section>
+<section class="thread" id="formulation"><div>
+  <h2>Common formulation</h2>
+  <p>Each of these systems has a state that changes over time, is only partly observed, and responds to actions or external forcing. Learning its dynamics means estimating two distributions from data.</p>
+  <dl class="model">
+    <div><dt>Transition: how the state changes</dt><dd><i>x</i><sub><i>t</i>+1</sub> ~ <i>p</i>(<i>x</i><sub><i>t</i>+1</sub> | <i>x</i><sub><i>t</i></sub>, <i>a</i><sub><i>t</i></sub>)</dd></div>
+    <div><dt>Observation: what is measured</dt><dd><i>y</i><sub><i>t</i></sub> ~ <i>p</i>(<i>y</i><sub><i>t</i></sub> | <i>x</i><sub><i>t</i></sub>)</dd></div>
+  </dl>
+  <p>A world model is a learned estimate of the transition. Diffusion models sample the next state itself, while joint-embedding architectures predict a learned representation of it. Either can be used to forecast, to infer what was not observed, and to compare actions before one is taken.</p>
+  <p>Running the model forward without new observations is called imagination. DreamerV3, for example, improves an agent’s behavior on imagined futures (<a href="https://arxiv.org/abs/2301.04104">Hafner et al., 2023</a>).</p>
+  <p>Language models are trained on text, which describes the world. The models considered here are trained mainly on measurements of it: physical fields, images, video, trajectories and molecular data.</p>
 
-<section class="after">
-  <div class="container">
-    <h2>Status</h2>
-    <p>This research is at an early stage and no results have been published. The figure on this page is a simulation that illustrates the research questions. Completed experiments will be reported regardless of outcome.</p>
-    <a href="experiments.html" class="btn-primary">View experiments</a>
-  </div>
-</section>
+  <h3>The same variables in five systems</h3>
+  <table>
+    <thead><tr><th scope="col">System</th><th scope="col">State <i>x</i></th><th scope="col">Observation <i>y</i></th><th scope="col">Action or forcing <i>a</i></th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Weather and climate</th><td data-label="State">Temperature, pressure, wind, humidity</td><td data-label="Observation">Weather stations, radiosondes, satellites</td><td data-label="Action">Greenhouse gases, aerosols</td><td data-label="Example">GenCast, diffusion for ensemble forecasts (<a href="https://doi.org/10.1038/s41586-024-08252-9">Price et al., 2024</a>)</td></tr>
+      <tr><th scope="row">Earth observation</th><td data-label="State">Vegetation, soil moisture, surface water</td><td data-label="Observation">Optical and radar images</td><td data-label="Action">Irrigation, harvest, construction</td><td data-label="Example">AnySat, a JEPA across sensors and resolutions (<a href="https://arxiv.org/abs/2412.14123">Astruc et al., 2024</a>)</td></tr>
+      <tr><th scope="row">Physical scenes</th><td data-label="State">Geometry, pose, motion, contact</td><td data-label="Observation">Video, depth, touch</td><td data-label="Action">Locomotion, manipulation</td><td data-label="Example">V-JEPA 2, video prediction for robot planning (<a href="https://arxiv.org/abs/2506.09985">Assran et al., 2025</a>)</td></tr>
+      <tr><th scope="row">Cells</th><td data-label="State">Gene expression, protein levels, signaling</td><td data-label="Observation">Single-cell sequencing, microscopy</td><td data-label="Action">Gene knockout, drug</td><td data-label="Example">GEARS, outcomes of genetic perturbations (<a href="https://doi.org/10.1038/s41587-023-01905-6">Roohani et al., 2023</a>)</td></tr>
+      <tr><th scope="row">Biomolecules</th><td data-label="State">Positions of atoms</td><td data-label="Observation">Cryo-electron microscopy, X-ray crystallography</td><td data-label="Action">Mutation, ligand binding</td><td data-label="Example">BioEmu, ensembles of protein structures (<a href="https://doi.org/10.1126/science.adv9817">Lewis et al., 2025</a>)</td></tr>
+    </tbody>
+  </table>
 
+  <h3>Difficulties they share</h3>
+  <dl class="shared">
+    <div><dt>Partial observation</dt><dd>The state is never measured completely, so it must be inferred together with its dynamics.</dd></div>
+    <div><dt>Long horizons</dt><dd>When predictions are fed back into the model, the error of each step accumulates.</dd></div>
+    <div><dt>Effects of actions</dt><dd>Data collected without intervention do not, in general, identify what an intervention would cause.</dd></div>
+    <div><dt>Physical validity</dt><dd>A prediction can look plausible and still violate the laws that govern the system.</dd></div>
+  </dl>
+
+  <h3>Limitations reported in recent work</h3>
+  <p>In each model family, recent studies question whether benchmark performance shows that the underlying dynamics have been learned.</p>
+  <table>
+    <thead><tr><th scope="col">Model family</th><th scope="col">Representative work</th><th scope="col">Limitation reported</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Joint-embedding predictive architectures (JEPA)</th><td data-label="Work"><a href="https://arxiv.org/abs/2301.08243">Assran et al., 2023</a>; <a href="https://arxiv.org/abs/2506.09985">Assran et al., 2025</a></td><td data-label="Limitation">On common prediction metrics, repeating the latest observation already scores highly (<a href="https://arxiv.org/abs/2611.39709">Surazhsky et al., 2026</a>).</td></tr>
+      <tr><th scope="row">Vision-language-action models (VLA)</th><td data-label="Work"><a href="https://arxiv.org/abs/2307.15818">Brohan et al., 2023</a>; <a href="https://arxiv.org/abs/2504.16054">Physical Intelligence, 2025</a></td><td data-label="Limitation">Task success rate does not separate semantic matching from physical generalization (<a href="https://arxiv.org/abs/2606.30686">Chen et al., 2026</a>).</td></tr>
+      <tr><th scope="row">Virtual cell models</th><td data-label="Work"><a href="https://arxiv.org/abs/2409.11654">Bunne et al., 2024</a>; <a href="https://doi.org/10.1038/s41587-023-01905-6">Roohani et al., 2023</a></td><td data-label="Limitation">Seven deep learning models did not outperform simple baselines in predicting perturbation effects (<a href="https://doi.org/10.1038/s41592-025-02772-6">Ahlmann-Eltze et al., 2025</a>).</td></tr>
+      <tr><th scope="row">Generative and 3D world models</th><td data-label="Work"><a href="https://doi.org/10.1145/3592433">Kerbl et al., 2023</a>; <a href="https://arxiv.org/abs/2405.12399">Alonso et al., 2024</a></td><td data-label="Limitation">Video diffusion models did not extrapolate physical laws beyond the training distribution (<a href="https://arxiv.org/abs/2411.02385">Kang et al., 2024</a>).</td></tr>
+    </tbody>
+  </table>
+  <p class="ask"><b>Research question</b>What evidence is sufficient to show that a model has learned the dynamics of a system, and not only the statistics of its benchmark?</p>
+
+  <h3>Evaluation</h3>
+  <p>In this project, a learned model is assessed on three capabilities.</p>
+  <dl class="shared caps">
+    <div><dt>Explanation</dt><dd>Attribute an observed change to its cause.</dd></div>
+    <div><dt>Simulation</dt><dd>Generate futures that match the variability of the real system.</dd></div>
+    <div><dt>Intervention</dt><dd>Select actions whose real outcomes agree with the predicted ones.</dd></div>
+  </dl>
+
+  <h3>Status</h3>
+  <p>This research is at an early stage and no results have been published. The scenes on this page are simulations and illustrations, not results. Completed experiments will be reported regardless of outcome.</p>
+  <a href="experiments.html" class="btn-primary">View experiments</a>
+</div></section>
 </main>
 
 <!-- ─── Footer ───────────────────────────────────────────────────── -->
@@ -156,6 +138,9 @@
   </div>
 </footer>
 
-<script src="worlds.js"></script>
+<script src="scenes/art.js"></script>
+<script src="scenes/pond.js"></script>
+<script src="scenes/cell.js"></script>
+<script src="scenes/land.js"></script>
 </body>
 </html>
