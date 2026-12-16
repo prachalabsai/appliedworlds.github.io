@@ -21,18 +21,19 @@ body { overflow-x: clip; --sea: var(--ink); --slate: var(--muted); --rim: var(--
 .places button { font: 600 1rem/1 var(--font-sans); color: var(--sea); background: none; border: 0; min-height: 42px; padding: 0 1.05rem; cursor: pointer; }
 .places button[aria-current="true"] { background: var(--sea); color: #fff; }
 
-.card { background: #fff; color: var(--sea); max-width: 27rem; padding: 1.5rem 1.6rem 1.5rem; pointer-events: auto;
+.card { background: #fff; color: var(--sea); max-width: 25.5rem; padding: 1.4rem 1.5rem 1.3rem; pointer-events: auto;
   clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
 .card h2 { color: inherit; font-size: 1.55rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
 .card p { margin-top: 0.6rem; line-height: 1.5; font-size: 1.03rem; text-wrap: pretty; }
-.card .hint { color: var(--slate); }
-.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 2px solid var(--rim); font-size: 0.98rem; line-height: 1.4; }
-.facts dt { color: var(--slate); } .facts dd { font-weight: 600; }
 .right .card { margin-left: auto; }
-.modes { display: inline-flex; margin-top: 1rem; background: #e3f1fa; padding: 4px; }
-.modes button { font: 600 1rem/1 var(--font-sans); color: var(--sea); background: none; border: 0; min-height: 44px; padding: 0 0.95rem; cursor: pointer; }
+.modes { display: flex; margin-top: 0.9rem; background: #e3f1fa; padding: 4px; }
+.modes button { flex: 1; font: 600 1rem/1 var(--font-sans); color: var(--sea); background: none; border: 0; min-height: 44px; padding: 0 0.5rem; cursor: pointer; }
 .modes button[aria-pressed="true"] { background: var(--sea); color: #fff; }
-#say { min-height: 7.5em; }
+/* The three texts share one place, so the card keeps its size. */
+.views { display: grid; margin-top: 0.9rem; } .views p { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+[data-view="observe"] .views [data-view="observe"], [data-view="predict"] .views [data-view="predict"], [data-view="act"] .views [data-view="act"] { visibility: visible; }
+.plain .views { display: block; } .plain .views p { visibility: visible; margin-top: 0.6rem; }
+.card .models { margin-top: 0.8rem; padding-top: 0.75rem; border-top: 2px solid var(--rim); font-size: 0.98rem; line-height: 1.4; font-weight: 600; } .models span { font-weight: 400; color: var(--slate); margin-right: 0.5rem; }
 #last { min-height: 100vh; min-height: 100svh; }
 
 .thread { margin: 0; position: relative; background: #fff; color: var(--sea); padding: clamp(4rem, 10vh, 7rem) 0 clamp(4rem, 10vh, 7rem); }
@@ -59,7 +60,7 @@ tbody th { font-weight: 600; width: 14%; } td:last-child, th:last-child { paddin
 body > nav { position: absolute; inset: 0 0 auto; z-index: 4; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 body > nav .nav-brand, body > nav .nav-links a, body > nav .nav-links a:hover { color: #fff; font-size: 1rem; } body > nav .nav-brand { font-weight: 600; } body > nav .nav-links a { font-weight: 500; } body > nav .nav-links a::after { background: #fff; }
 footer { margin-top: 0; }
-.plain .places, .plain .modes, .plain .hint { display: none; }
+.plain .places, .plain .modes { display: none; }
 
 @media (max-width: 860px) {
   .model, .shared, .caps { grid-template-columns: minmax(0, 1fr); } .model { padding: 1.5rem 1.3rem; }
@@ -70,10 +71,9 @@ footer { margin-top: 0; }
 @media (max-width: 700px) {
   body > nav .nav-links a { padding-inline: 0.4rem; font-size: 0.92rem; } body > nav .nav-links li:last-child a { padding-right: 0; }
   .places button { padding: 0 0.62rem; font-size: 0.92rem; }
-  .part > div { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 5.6rem; }
+  .part > div { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 5.2rem; }
   .part:first-child > div { justify-content: flex-start; padding-top: clamp(4.6rem, 11vh, 6rem); }
   .title p { font-size: 1.02rem; margin-top: 1rem; }
-  .card { max-width: none; padding: 1rem 1.15rem 1.05rem; } .card h2 { font-size: 1.35rem; } .card p { font-size: 1rem; line-height: 1.45; margin-top: 0.4rem; }
-  .facts { margin-top: 0.75rem; padding-top: 0.7rem; } .facts .x { display: none; }
-  .modes { margin-top: 0.7rem; } .modes button { padding: 0 0.75rem; } #say { min-height: 8.7em; }
+  .card { max-width: none; padding: 0.85rem 1rem 0.8rem; } .card h2 { font-size: 1.25rem; } .card p { font-size: 0.98rem; line-height: 1.4; }
+  .modes { margin-top: 0.55rem; padding: 3px; } .views { margin-top: 0.6rem; } .card .models { margin-top: 0.55rem; padding-top: 0.5rem; font-size: 0.92rem; }
 }

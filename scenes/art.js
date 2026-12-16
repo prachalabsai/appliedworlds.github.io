@@ -49,7 +49,7 @@
     gl.uniform3fv(spot('shades'), new Float32Array(palette.slice(0, 110).flatMap((h) => rgb(h).map((v) => v / 255)))); gl.uniform1i(spot('count'), Math.min(110, palette.length));
     return (w, h, values) => {
       if (glass.width !== w || glass.height !== h) { glass.width = w; glass.height = h; } gl.viewport(0, 0, w, h); gl.useProgram(prog); gl.uniform2f(spot('size'), w, h); let slot = 0;
-      for (const [n, v] of Object.entries(values)) { const at = spot(n); if (typeof v === 'number') gl.uniform1f(at, v); else if (v.texture) { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, v.texture); gl.uniform1i(at, slot++); } else gl[`uniform${v.length}fv`](at, v); }
+      for (const [n, v] of Object.entries(values)) { const at = spot(n); if (typeof v === 'number') gl.uniform1f(at, v); else if (v.list) gl.uniform4fv(at, v.list); else if (v.texture) { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, v.texture); gl.uniform1i(at, slot++); } else gl[`uniform${v.length}fv`](at, v); }
       gl.drawArrays(gl.TRIANGLES, 0, 3); return glass;
     };
   }
@@ -282,9 +282,33 @@
     return new Figure(c, [...ramp(PETAL, 7), '#ffc52a', '#d98f0f'], { cut: 0.42 });
   }
 
+  // A village dog, seen from the side. Its legs move in diagonal pairs.
+  const FUR = ['#5e3717', '#8f5a28', '#c08040', '#dfa765', '#f3d3a0', '#fffaf0'];
+  function dog(step = 0, sit = false) {
+    const c = make(250, 180), x = c.getContext('2d'), rod = (col, w, pts) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); pts.forEach((q, i) => (i ? x.lineTo(...q) : x.moveTo(...q))); x.stroke(); }, blob = (col, a, b, ra, rb, t = 0) => { x.fillStyle = col; x.beginPath(); x.ellipse(a, b, ra, rb, t, 0, TAU); x.fill(); };
+    const swing = (f) => Math.sin(step * TAU + f) * 24, lift = (f) => Math.max(0, Math.cos(step * TAU + f)) * 12;
+    if (sit) { rod(FUR[1], 13, [[62, 158], [34, 164], [18, 150]]); blob(FUR[2], 84, 130, 38, 42, 0.3); blob(FUR[1], 92, 150, 34, 24); rod(FUR[2], 46, [[96, 118], [140, 78]]); rod(FUR[2], 17, [[140, 108], [146, 172]]); rod(FUR[3], 15, [[126, 112], [130, 173]]); rod(FUR[5], 15, [[146, 160], [152, 173]]); rod(FUR[5], 13, [[130, 164], [136, 174]]); rod(FUR[3], 20, [[104, 100], [138, 72]]); blob(FUR[5], 146, 104, 13, 22, 0.2); }
+    else {
+      rod(FUR[1], 12, [[54, 84], [30, 66], [26, 40], [42, 30]]);
+      for (const [a, f] of [[72, Math.PI], [164, 0]]) rod(FUR[0], 14, [[a, 108], [a + swing(f) * 0.5 - 4, 138], [a + swing(f), 172 - lift(f)]]);
+      blob(FUR[2], 116, 92, 68, 30); blob(FUR[3], 112, 80, 56, 15); blob(FUR[4], 120, 112, 46, 10);
+      for (const [a, f] of [[66, 0], [172, Math.PI]]) { rod(FUR[2], 17, [[a, 104], [a + swing(f) * 0.5 - 4, 138], [a + swing(f), 168 - lift(f)]]); rod(FUR[5], 14, [[a + swing(f) * 0.9, 160 - lift(f)], [a + swing(f) + 4, 172 - lift(f)]]); }
+      rod(FUR[2], 34, [[164, 86], [190, 58]]); blob(FUR[5], 180, 92, 12, 18, 0.5);
+    }
+    const hx = sit ? 152 : 200, hy = sit ? 54 : 44; blob(FUR[2], hx, hy, 24, 20); blob(FUR[3], hx - 2, hy - 8, 18, 9); rod(FUR[4], 15, [[hx + 12, hy + 6], [hx + 34, hy + 9]]); blob('#231a18', hx + 41, hy + 5, 6, 5); blob('#231a18', hx + 10, hy - 3, 3.6, 4.2); x.fillStyle = FUR[1]; x.beginPath(); x.moveTo(hx - 18, hy - 8); x.lineTo(hx - 14, hy - 38); x.lineTo(hx + 4, hy - 15); x.fill(); x.fillStyle = FUR[0]; x.beginPath(); x.moveTo(hx - 13, hy - 12); x.lineTo(hx - 12, hy - 30); x.lineTo(hx - 2, hy - 15); x.fill(); rod('#c8252c', 7, [[hx - 24, hy + 12], [hx - 6, hy + 26]]);
+    return new Figure(c, [...FUR, '#231a18', '#c8252c'], { cut: 0.45 });
+  }
+
+  // ─── One question, asked at every scale ───────────────────────────
+  // Observe, predict or intervene: the choice is shared by all scenes.
+  const buttons = [...document.querySelectorAll('[data-mode]')], mode = { now: 'observe', set(k) { mode.now = k; document.body.dataset.view = k; buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === k))); dispatchEvent(new Event('view')); } };
+  buttons.forEach((b) => b.addEventListener('click', () => mode.set(b.dataset.mode)));
+  // The color of one pixel of the last picture from the graphics card.
+  const probe = (x, y) => { const d = new Uint8Array(4); gl.readPixels(x, glass.height - 1 - y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, d); return d; };
+
   // A soft oval window around the middle: closed at 0, past the corners at 1. Cut, it opens a hole instead.
   function iris(cv, open, cut = false) {
     const r = open * 2.5, m = open >= 1 || (open <= 0 && cut) ? 'none' : `radial-gradient(ellipse 50% 50% at 50% 50%, ${cut ? 'transparent' : '#000'} ${Math.max(0, r - 0.95) * 100}%, ${cut ? '#000' : 'transparent'} ${r * 100}%)`; cv.style.webkitMaskImage = cv.style.maskImage = m;
   }
-  window.Art = { reader, small, Figure, tree, palm, bush, cloud, heap, make, rgb, clamp, seed: (s) => { seed = s; }, LEAVES, iris, ramp, grid, unit, painter, field, tuft, daisy, sedge, lily, lotus };
+  window.Art = { reader, small, Figure, tree, palm, bush, cloud, heap, make, rgb, clamp, seed: (s) => { seed = s; }, LEAVES, iris, ramp, grid, unit, painter, field, tuft, daisy, sedge, lily, lotus, dog, mode, probe }; mode.set('observe');
 })();

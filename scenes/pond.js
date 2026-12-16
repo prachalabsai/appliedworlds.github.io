@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   if (!window.Art) return;
-  const cv = document.getElementById('pond'), g = cv.getContext('2d'), say = document.getElementById('say');
+  const cv = document.getElementById('pond'), g = cv.getContext('2d');
   const { ramp, make, grid, unit, painter, field, lotus: flower, lily } = window.Art;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2, D = 14 / 30;   // the share of one old step that passes in a step
   const ink = (h) => { const n = parseInt(h.slice(1), 16); return (255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16) >>> 0; }, tones = (list, n) => ramp(list, n).map(ink);
@@ -23,7 +23,7 @@
 
   // L is the height of the open water: on a phone the text lies below it, and life stays above the text.
   // W and H measure the pond; PW and PH count pixels on the screen; m is pixels per unit of the pond.
-  let W = 0, H = 0, L = 0, K = 1, PW = 0, PH = 0, m = 1, ox = 0, oy = 0, phone = false, cover, mode = 'observe', tick = 0, img, buf, sheet, sg, heights;
+  let W = 0, H = 0, L = 0, K = 1, PW = 0, PH = 0, m = 1, ox = 0, oy = 0, phone = false, cover, tick = 0, img, buf, sheet, sg, heights;
   let gw = 0, gh = 0, now, old, next;                              // water, on a grid of half the resolution
   let leaves = [], roots = [], fish = [], reeds = [], lotus = [];
   const far = (y) => 0.72 + 0.5 * (y / H);                         // things lower in the picture are nearer
@@ -182,7 +182,7 @@
     buf.fill(0);
     for (const r of roots) if (!far_(r.x, r.y, 60 * K)) { const s = 2 * Math.sin(tick * 0.04 + r.p); curve(r.x, r.y, r.x + r.dx * 0.5 - r.bend * 0.4 + s, r.y + r.dy * 0.5 + r.bend * 0.3, r.x + r.dx + s, r.y + r.dy, 1.1 * K, 0.5 * K, (q, t) => shade(STEM[q < 0.5 ? 2 : r.c % 2], Math.round(170 - 120 * t))); }
     fish.forEach((f) => paintFish(f, true)); fish.forEach((f) => paintFish(f, false)); leaves.forEach(paintLeaf);
-    if (mode === 'predict') for (const f of fish) if (f.est) {
+    if (window.Art.mode.now === 'predict') for (const f of fish) if (f.est) {
       const e = f.est, fat = f.long * 0.15, dot = (x, y, c) => { const r = m > 1.2 ? 1 : 0; for (let j = 0; j <= r; j++) for (let i = 0; i <= r; i++) put(x + i / m, y + j / m, c); };
       for (let u = 0; u <= 1; u += 0.04) { const i = Math.min(e.trail.length - 2, Math.round((u * f.long) / Math.max(0.5, e.v * D))), a = e.trail[i], b = e.trail[i + 1], d = Math.atan2((b[1] - a[1]) / 0.62, b[0] - a[0]), w = fat * girth(u); for (const s of [-1, 1]) if (Math.round(u * 25) % 2 === 0) dot(a[0] - Math.sin(d) * w * s, a[1] + Math.cos(d) * w * s * 0.62, GHOST); }
       for (let n = 0; n < 7; n++) { let x = e.x, y = e.y, a = e.a; const bias = ((n - 3) / 3) * (0.02 + Math.min(0.05, e.age * D * 0.0012)); for (let i = 1; i < 34; i++) { a += bias; x += Math.cos(a) * 0.95 * K; y += Math.sin(a) * 0.95 * K * 0.62; if (i % 5 === 0) dot(x, y, i < 20 ? GHOST : GOLD); } }
@@ -208,17 +208,10 @@
     gw = W >> 1; gh = H >> 1; [now, old, next] = [0, 1, 2].map(() => new Float32Array(gw * gh)); if (heights) heights.free(); heights = field(gw, gh);
     plant(); stock(); chosen = null; for (let i = 0; i < 120; i++) step();
   }
-  const WORDS = {
-    observe: 'Only part of a system is observed at any moment. The water, leaves and fish of this pond are simulated, and a fish that passes under a leaf is no longer seen.',
-    predict: 'While a fish is hidden, a simple motion model continues from its last observed heading and speed. The dotted outline is its estimated position; the dotted lines are possible future paths.',
-    act: 'Select a point on the water. The wave propagates, the leaves rise and nearby fish turn away. Because you chose the action, these changes can be attributed to it.',
-  };
-  const buttons = [...document.querySelectorAll('[data-mode]')];
-  const set = (k) => { mode = k; say.textContent = WORDS[k]; buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === k))); if (still) paint(); };
-  buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.mode)));
+  addEventListener('view', () => { if (still) paint(); });
   cv.addEventListener('pointerdown', (e) => {
     const r = cv.getBoundingClientRect(), x = ox + ((e.clientX - r.left) / r.width) * (PW / m), y = oy + ((e.clientY - r.top) / r.height) * (PH / m);
-    touch(x, y, 5);
+    window.Art.mode.set('act'); touch(x, y, 5);
     for (const f of fish) { const dx = f.x - x, dy = (f.y - y) / 0.62, d = Math.hypot(dx, dy); if (d < 70 * K) { f.fear = Math.max(f.fear, 1 - d / (85 * K)); f.want = Math.atan2(dy, dx); } }
     if (still) { for (let i = 0; i < 24; i++) step(); paint(); }
   });
@@ -226,5 +219,4 @@
   let chosen = null;
   const focus = (hold) => { if (!hold || !chosen) chosen = fish.filter((f) => !f.hidden).sort((a, b) => Math.hypot(a.x - W / 2, a.y - L / 2) - Math.hypot(b.x - W / 2, b.y - L / 2))[0] || fish[0]; const [x, y] = at(chosen, 0.36); return [x, y]; };
   window.pond = { resize, step, paint, touch, size: () => [W, H], estimates: () => fish.filter((f) => f.est).length, fish: () => fish.map((f) => ({ x: (f.x * cv.clientWidth) / W, y: (f.y * cv.clientHeight) / H, hidden: f.hidden })) };
-  set('observe');
 })();

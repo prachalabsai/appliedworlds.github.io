@@ -9,7 +9,7 @@
   'use strict';
   if (!window.Art) return;
   const cv = document.getElementById('inner'), g = cv.getContext('2d'), deep = document.getElementById('deep'), dg = deep.getContext('2d'), TAU = Math.PI * 2;
-  const { ramp, make, grid, unit, painter, field, iris } = window.Art;
+  const { ramp, make, grid, unit, painter, field, iris, mode } = window.Art;
   const ink = (h) => { const n = parseInt(h.slice(1), 16); return (255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16) >>> 0; }, tones = (list, n = 9) => ramp(list, n).map(ink);
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
   const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -38,7 +38,7 @@
     mito = []; for (let n = 0; n < 400 && mito.length < (tall ? 8 : 11); n++) { const x = cell.x + (rnd() * 2 - 1) * a, y = cell.y + (rnd() * 2 - 1) * b, ang = Math.atan2(y - cell.ny, x - cell.nx); if (into(x, y) > 0.74 || Math.abs(y - vessel(x)) < H * 0.085 + Math.min(H, W) * 0.1 || core(x, y) < 1.42 || (core(x, y) < 1.9 && ang > -0.7 && ang < 1.7) || mito.some((m) => Math.hypot(m.x - x, m.y - y) < Math.min(H, W) * (tall ? 0.2 : 0.165))) continue; mito.push({ x, y, hx: x, hy: y, a: rnd() * 3, l: Math.min(H, W) * (0.042 + 0.018 * rnd()), p: rnd() * 9 }); }
     tracks = Array.from({ length: 15 }, (_, i) => { const t = (i / 15) * TAU + 0.2, k = 0.9 * rim(t), x0 = cell.nx + Math.cos(t) * cell.n * 1.04, y0 = cell.ny + Math.sin(t) * cell.n * 0.92, x2 = cell.x + Math.cos(t) * a * k, y2 = cell.y + Math.sin(t) * b * k, s = (rnd() - 0.5) * 0.5; return [x0, y0, (x0 + x2) / 2 - (y2 - y0) * s, (y0 + y2) / 2 + (x2 - x0) * s, x2, y2]; });
     bags = Array.from({ length: 24 }, (_, i) => ({ t: i % 15, s: rnd(), d: i % 3 ? 1 : -1, v: 0.05 + 0.05 * rnd(), k: i % 4 }));
-    gw = W >> 1; gh = H >> 1; [u, v, next] = [0, 1, 2].map(() => new Float32Array(gw * gh)); if (waves) waves.free(); waves = field(gw, gh, 2); pair = new Float32Array(gw * gh * 2); messages = []; made = []; active = 0;
+    gw = W >> 1; gh = H >> 1; [u, v, next] = [0, 1, 2].map(() => new Float32Array(gw * gh)); if (waves) waves.free(); waves = field(gw, gh, 2); pair = new Float32Array(gw * gh * 2); messages = []; made = []; active = 0; ahead = null;
   }
   const CELL = painter(`
   uniform vec3 view; uniform vec2 world; uniform vec4 body; uniform vec4 heart; uniform sampler2D waves;
@@ -91,6 +91,20 @@
     for (const b of bags) { b.s += b.d * b.v * dt * (0.5 + 1.1 * h2(Math.floor(time * 3 + b.t), b.k)); if (b.s > 1 || b.s < 0) { b.d *= -1; b.s = clamp(b.s); b.t = Math.floor(rnd() * 15); } }
     for (const m of mito) { m.x += (m.hx - m.x) * 0.01 + kick() * 0.09; m.y += (m.hy - m.y) * 0.01 + kick() * 0.09; m.a += kick() * 0.006; }
   }
+  // Prediction: the same rule for the signal is run forward on a copy that starts at rest.
+  // It records when the signal would arrive at each place, before any signal is sent.
+  let ahead = null; const gate = () => (H > W ? [cell.x - cell.a * 0.5, cell.y - cell.b * 0.5] : [cell.x + cell.a * 0.8, cell.y + cell.b * 0.12]);   // where a signal enters
+  function foresee() {
+    if (!ahead) { ahead = { u: new Float32Array(gw * gh), v: new Float32Array(gw * gh), n: new Float32Array(gw * gh), when: new Uint16Array(gw * gh), step: 0 }; const [sx, sy] = gate(), cx = sx >> 1, cy = sy >> 1; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (i * i + j * j < 18 && zone[(cy + j) * 2 * W + (cx + i) * 2] === 2) ahead.u[(cy + j) * gw + cx + i] = 1; }
+    const A = ahead; for (let n = 0; n < 12 && A.step < 620; n++, A.step++) {
+      for (let j = 1; j < gh - 1; j++) for (let i = 1; i < gw - 1; i++) { const k = j * gw + i; if (zone[j * 2 * W + i * 2] !== 2) continue; const c = A.u[k], L = (q, z) => (z === 2 ? A.u[q] : c), r = j * 2 * W + i * 2, lap = L(k - 1, zone[r - 2]) + L(k + 1, zone[r + 2]) + L(k - gw, zone[r - 2 * W]) + L(k + gw, zone[r + 2 * W]) - 4 * c, gate = (A.v[k] + 0.03) / 0.75, q = c * (c - gate); A.n[k] = (c < gate ? c / (1 - (1 - c) * (c - gate)) : (q + c) / (q + 1)) + 0.1 * lap; A.v[k] += 0.03 * (c - A.v[k]); if (!A.when[k] && A.n[k] > 0.5) A.when[k] = A.step + 1; }
+      [A.u, A.n] = [A.n, A.u];
+    }
+  }
+  const DOT = ink('#0f4a86'), LATE = ink('#d8262b');
+  function drawAhead() {
+    const beat = (time * 60) % 640; for (let j = 1; j < gh - 1; j++) for (let i = 1; i < gw - 1; i++) { const k = j * gw + i, w = ahead.when[k]; if (!w) continue; const now = Math.abs(w - beat) < 3, ring = (q) => ahead.when[q] && Math.floor(ahead.when[q] / 34) !== Math.floor(w / 34); if ((!now && !ring(k + 1) && !ring(k + gw)) || (i + j) % 2) continue; const c = now ? LATE : DOT, x = i * 2, y = j * 2; put(x, y, c); put(x + 1 / m, y, c); put(x, y + 1 / m, c); put(x + 1 / m, y + 1 / m, c); }
+  }
   function drawCell() {
     for (let k = 0; k < gw * gh; k++) { pair[k * 2] = u[k]; pair[k * 2 + 1] = v[k]; }
     g.imageSmoothingEnabled = false; g.drawImage(CELL(PW, PH, { view: [ox + PW / 2 / m, oy + PH / 2 / m, m], world: [W, H], body: [cell.x, cell.y, cell.a, cell.b], heart: [cell.nx, cell.ny, cell.n, active], waves: waves.load(pair), time, grain: 1 }), 0, 0); buf.fill(0);
@@ -104,6 +118,7 @@
     for (const q of bags) { const [x, y] = along(tracks[q.t], q.s), r = Math.max(2.4, H * 0.0125), at = (i, j) => zone[clamp(Math.round(y + j), 0, H - 1) * W + clamp(Math.round(x + i), 0, W - 1)]; if (at(0, -r - 1) < 2 || at(0, 0) < 2) continue; ball(x, y, r, q.k === 0 ? FOLD : q.k === 1 ? GOLD : WHITE, q.k === 0 ? FOLD[0] : q.k === 1 ? GOLD[0] : LINE); }
     for (const k of messages) for (let i = 0; i < 5; i += 0.6 / m) { const x = k.x + i - 2, y = k.y + Math.sin(i * 1.4 + k.age * 0.2) * 1.4; put(x, y, RED[5]); put(x, y + 0.7, RED[2]); }
     for (const k of made) ball(k.x, k.y, 1.35, FOLD, FOLD[0]);
+    if (mode.now === 'predict' && ahead) drawAhead();
     sg.putImageData(img, 0, 0); g.drawImage(sheet, 0, 0);
   }
 
@@ -138,6 +153,12 @@
     }
     for (const i of ions) { i.x = (i.x + kick() * 0.5 + W) % W; i.y = (i.y + kick() * 0.5 + H) % H; }
   }
+  // Prediction: each free molecule is moved ahead many times by the same random rule.
+  // The dots are where it could be after one, two and three seconds.
+  const LEAD = [ink('#ffffff'), ink('#ffe07c'), ink('#ff9c5a')]; let futures = [], told = -9;
+  function imagine() {
+    told = time; futures = []; for (const k of molecules) { if (k.bound > 0 || k.x < 0 || k.x > W) continue; for (let n = 0; n < 34; n++) { let { x, y, vx, vy } = k; for (let i = 1; i <= 90; i++) { vx = vx * 0.95 + kick() * 0.16; vy = vy * 0.95 + kick() * 0.16; x += vx; y += vy; if (i % 30 === 0) futures.push([x, y, i / 30 - 1]); } } }
+  }
   function drawDna() {
     dg.imageSmoothingEnabled = false; dg.drawImage(SEA(PW, PH, { view: [ox + PW / 2 / m, oy + PH / 2 / m, m], world: [W, H], time, grain: 1 }), 0, 0); buf.fill(0);
     for (const i of ions) if (i.k) put(i.x, i.y, ink('#5fb0ec')); else ball(i.x, i.y, 0.9, WHITE);
@@ -152,6 +173,7 @@
     items.sort((a, c) => a[0] - c[0]).forEach((i) => i[1]());
     rna.forEach((p, i) => { if (i) line(rna[i - 1].x, rna[i - 1].y, p.x, p.y, H * 0.009, () => RED[2]); }); rna.forEach((p) => ball(p.x, p.y, H * 0.0125, RED, RED[0]));
     for (const k of molecules) { const c = Math.cos(k.a), s = Math.sin(k.a); for (const [x, y, , q] of k.parts) ball(k.x + x * c - y * s, k.y + x * s + y * c, q, k.kind, k.kind === WHITE ? LINE : k.kind[0]); }
+    if (mode.now === 'predict') { if (time - told > 2.4 || time < told) imagine(); for (const [x, y, l] of futures) for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) put(x + i / m, y + j / m, LEAD[l]); }
     sg.putImageData(img, 0, 0); dg.drawImage(sheet, 0, 0);
   }
 
@@ -168,9 +190,9 @@
     // q runs from 0 at the pond to 1 at the cell and 2 at the DNA. dt is zero between two steps of life.
     show(q, dt) {
       const one = clamp((q - 0.36) / 0.5), two = clamp((q - 1.36) / 0.5), on = one > 0 && two < 1, under = two > 0; cv.style.visibility = on ? 'visible' : 'hidden'; deep.style.visibility = under ? 'visible' : 'hidden'; time += dt;
-      if (on) { if (dt) { liveCell(dt); if (Math.random() < dt * 0.1) signal(cell.x - cell.a * 0.8, cell.y); } if (q < 1) look(mix(0.34, 1, ease(clamp((q - 0.34) / 0.62)))); else { const d = ease(clamp((q - 1.05) / 0.72)); look(9 ** d, cell.nx, cell.ny, ease(clamp((q - 1.05) / 0.45))); } iris(cv, ease(one)); drawCell(); }
+      if (on) { if (dt) { liveCell(dt); if (mode.now === 'predict') foresee(); else if (mode.now === 'observe' && Math.random() < dt * 0.1) signal(...gate()); } if (q < 1) look(mix(0.34, 1, ease(clamp((q - 0.34) / 0.62)))); else { const d = ease(clamp((q - 1.05) / 0.72)); look(9 ** d, cell.nx, cell.ny, ease(clamp((q - 1.05) / 0.45))); } iris(cv, ease(one)); drawCell(); }
       if (under) { if (dt) liveDna(dt); look(mix(0.34, 1, ease(clamp((q - 1.34) / 0.62)))); iris(deep, ease(two)); drawDna(); }
     },
-    touch(x, y, q) { if (q < 1.5) signal(x, y); else for (const k of molecules) { const dx = k.x - x, dy = k.y - y, d = Math.hypot(dx, dy); if (d < H * 0.35) { k.bound = 0; k.vx += (dx / (d + 4)) * 3; k.vy += (dy / (d + 4)) * 3; } } },
+    touch(x, y, q) { mode.set('act'); if (q < 1.5) signal(x, y); else for (const k of molecules) { const dx = k.x - x, dy = k.y - y, d = Math.hypot(dx, dy); if (d < H * 0.35) { k.bound = 0; k.vx += (dx / (d + 4)) * 3; k.vy += (dy / (d + 4)) * 3; } } },
   };
 })();

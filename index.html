@@ -35,32 +35,37 @@
   </div>
   <div class="legs">
     <section class="part"><div class="title"><h1>Learning the dynamics<span>of living and physical systems</span></h1>
-      <p>Applied Worlds is an independent research project on world models: models that learn how a system changes over time from observations of it.</p></div></section>
+      <p>Applied Worlds is an independent research project on world models: models that learn how a system changes over time from observations of it. Each scale below can be observed, predicted and changed.</p></div></section>
 
     <section class="part"><div><div class="card"><h2>Weather and climate</h2>
-      <p>The atmosphere obeys known equations, but it is chaotic: small errors in the initial state grow with lead time. A forecast is therefore best expressed as a probability distribution over future states.</p>
-      <dl class="facts"><dt class="x">State</dt><dd class="x">Temperature, pressure, wind, humidity</dd><dt class="x">Observation</dt><dd class="x">Weather stations, radiosondes, satellites</dd><dt class="x">Forcing</dt><dd class="x">Greenhouse gases, aerosols</dd><dt>Models</dt><dd>Diffusion models for ensemble forecasts</dd></dl></div></div></section>
+      <div class="modes" role="group" aria-label="View"><button type="button" data-mode="observe">Observe</button><button type="button" data-mode="predict">Predict</button><button type="button" data-mode="act">Intervene</button></div>
+      <div class="views" aria-live="polite"><p data-view="observe">Balloons sample the atmosphere at scattered points. The state between them has to be estimated.</p><p data-view="predict">Small errors in the initial state grow. Each line is a possible path from almost the same start; the balloon shows the outcome.</p><p data-view="act">Select a point in the sky to release balloons there. Where the flow is sensitive, they soon separate.</p></div>
+      <p class="models"><span>Models</span> Diffusion models for ensemble forecasts</p></div></div></section>
 
     <section class="part right"><div><div class="card"><h2>Earth observation</h2>
-      <p>Satellites image the land at irregular intervals, with different sensors and often through cloud. The task is to learn a representation of the surface that is consistent across sensors and dates.</p>
-      <dl class="facts"><dt class="x">State</dt><dd class="x">Vegetation, soil moisture, surface water</dd><dt class="x">Observation</dt><dd class="x">Optical and radar images</dd><dt class="x">Action</dt><dd class="x">Irrigation, harvest, construction</dd><dt>Models</dt><dd>Joint-embedding predictive architectures (JEPA)</dd></dl></div></div></section>
-
-    <section class="part"><div><div class="card"><h2>Physical scenes and embodied agents</h2>
-      <p>An agent perceives a scene, acts in it, and so changes what it will perceive next. A model that predicts the scene for a given action lets the agent evaluate a plan before carrying it out.</p>
-      <dl class="facts"><dt class="x">State</dt><dd class="x">Geometry, pose, motion, contact</dd><dt class="x">Observation</dt><dd class="x">Video, depth, touch</dd><dt class="x">Action</dt><dd class="x">Locomotion, manipulation</dd><dt>Models</dt><dd>Video and 3D world models, vision-language-action models</dd></dl></div></div></section>
-
-    <section class="part right" id="hidden"><div><div class="card"><h2>Latent state and imagination</h2><p id="say" aria-live="polite">Only part of a system is observed at any moment. The water, leaves and fish of this pond are simulated, and a fish that passes under a leaf is no longer seen.</p>
       <div class="modes" role="group" aria-label="View"><button type="button" data-mode="observe">Observe</button><button type="button" data-mode="predict">Predict</button><button type="button" data-mode="act">Intervene</button></div>
-      <dl class="facts"><dt>Models</dt><dd>Latent world models, model-based planning</dd></dl></div></div></section>
+      <div class="views" aria-live="polite"><p data-view="observe">A satellite scans one strip at a time, and cloud can hide it. Land that has not been seen recently fades.</p><p data-view="predict">A model fills the gaps from earlier images. More white dots mark places where its estimate is older.</p><p data-view="act">Select a field to harvest it. The change appears only when the satellite next sees the field.</p></div>
+      <p class="models"><span>Models</span> Joint-embedding predictive architectures (JEPA)</p></div></div></section>
+
+    <section class="part"><div><div class="card"><h2>Physical scenes and agents</h2>
+      <div class="modes" role="group" aria-label="View"><button type="button" data-mode="observe">Observe</button><button type="button" data-mode="predict">Predict</button><button type="button" data-mode="act">Intervene</button></div>
+      <div class="views" aria-live="polite"><p data-view="observe">The dog perceives only what lies in its field of view. Yellow dots mark where water or an object blocks it.</p><p data-view="predict">Before it moves, the dog imagines many paths. It discards those that meet an obstacle and takes the shortest.</p><p data-view="act">Select a place on the grass. The dog plans a path around the water and follows it.</p></div>
+      <p class="models"><span>Models</span> Video and 3D world models, vision-language-action models</p></div></div></section>
+
+    <section class="part right" id="hidden"><div><div class="card"><h2>Latent state and imagination</h2>
+      <div class="modes" role="group" aria-label="View"><button type="button" data-mode="observe">Observe</button><button type="button" data-mode="predict">Predict</button><button type="button" data-mode="act">Intervene</button></div>
+      <div class="views" aria-live="polite"><p data-view="observe">A fish under a leaf cannot be observed, yet it is still part of the state of the pond.</p><p data-view="predict">The outline is the estimate for a hidden fish, continued from its last heading. The dots are possible paths.</p><p data-view="act">Select a point on the water. The wave, the rising leaves and the fleeing fish are effects of that action.</p></div>
+      <p class="models"><span>Models</span> Latent world models, model-based planning</p></div></div></section>
 
     <section class="part"><div><div class="card"><h2>Virtual cells</h2>
-      <p>Single-cell sequencing destroys the cell it measures, so no cell is sequenced both before and after a perturbation. The response has to be inferred by comparing populations of cells.</p>
-      <p class="hint">Select a point in the cell to send a signal to its nucleus.</p>
-      <dl class="facts"><dt class="x">State</dt><dd class="x">Gene expression, protein levels, signaling</dd><dt class="x">Observation</dt><dd class="x">Single-cell sequencing, microscopy</dd><dt class="x">Action</dt><dd class="x">Gene knockout, drug</dd><dt>Models</dt><dd>Perturbation models</dd></dl></div></div></section>
+      <div class="modes" role="group" aria-label="View"><button type="button" data-mode="observe">Observe</button><button type="button" data-mode="predict">Predict</button><button type="button" data-mode="act">Intervene</button></div>
+      <div class="views" aria-live="polite"><p data-view="observe">Sequencing destroys a cell, so each cell is measured only once. Its dynamics are inferred from many cells.</p><p data-view="predict">The lines show where a signal would arrive at equal steps in time, computed before any signal is sent.</p><p data-view="act">Select a point in the cell. A signal spreads to the nucleus, and genes are switched on.</p></div>
+      <p class="models"><span>Models</span> Perturbation models</p></div></div></section>
 
     <section class="part right" id="last"><div><div class="card"><h2>Biomolecules</h2>
-      <p>Biomolecules are in constant thermal motion and occupy an ensemble of conformations, not one fixed structure. Shown here is RNA polymerase transcribing a gene.</p>
-      <dl class="facts"><dt class="x">State</dt><dd class="x">Positions of atoms</dd><dt class="x">Observation</dt><dd class="x">Cryo-electron microscopy, X-ray crystallography</dd><dt class="x">Action</dt><dd class="x">Mutation, ligand binding</dd><dt>Models</dt><dd>Diffusion models of structure and ensembles</dd></dl></div></div></section>
+      <div class="modes" role="group" aria-label="View"><button type="button" data-mode="observe">Observe</button><button type="button" data-mode="predict">Predict</button><button type="button" data-mode="act">Intervene</button></div>
+      <div class="views" aria-live="polite"><p data-view="observe">A structure is one snapshot. In the cell, molecules move at random; here, RNA polymerase transcribes a gene.</p><p data-view="predict">The dots show where each free molecule could be after one, two and three seconds.</p><p data-view="act">Select a point to push the molecules near it. Bound ones are released and may bind elsewhere.</p></div>
+      <p class="models"><span>Models</span> Diffusion models of structure and ensembles</p></div></div></section>
   </div>
 </div>
 
@@ -117,7 +122,7 @@
   </dl>
 
   <h3>Status</h3>
-  <p>This research is at an early stage and no results have been published. The scenes on this page are simulations and illustrations, not results. Completed experiments will be reported regardless of outcome.</p>
+  <p>This research is at an early stage and no results have been published. The scenes on this page are simulations, and their predictions come from simple rules written by hand, not from trained models. Completed experiments will be reported regardless of outcome.</p>
   <a href="experiments.html" class="btn-primary">View experiments</a>
 </div></section>
 </main>
