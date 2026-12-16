@@ -21,8 +21,9 @@
   const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, k = y - j, a = f * f * (3 - 2 * f), b = k * k * (3 - 2 * k); return (h2(i, j) * (1 - a) + h2(i + 1, j) * a) * (1 - b) + (h2(i, j + 1) * (1 - a) + h2(i + 1, j + 1) * a) * b; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
 
+  // L is the height of the open water: on a phone the text lies below it, and life stays above the text.
   // W and H measure the pond; PW and PH count pixels on the screen; m is pixels per unit of the pond.
-  let W = 0, H = 0, K = 1, PW = 0, PH = 0, m = 1, ox = 0, oy = 0, phone = false, cover, mode = 'observe', tick = 0, img, buf, sheet, sg, heights;
+  let W = 0, H = 0, L = 0, K = 1, PW = 0, PH = 0, m = 1, ox = 0, oy = 0, phone = false, cover, mode = 'observe', tick = 0, img, buf, sheet, sg, heights;
   let gw = 0, gh = 0, now, old, next;                              // water, on a grid of half the resolution
   let leaves = [], roots = [], fish = [], reeds = [], lotus = [];
   const far = (y) => 0.72 + 0.5 * (y / H);                         // things lower in the picture are nearer
@@ -31,19 +32,19 @@
   function plant() {
     seed = 7; leaves = []; roots = []; lotus = []; reeds = [];
     const narrow = phone, groups = narrow
-      ? [[0.84, 0.4, 0.2, 0.07, 13], [0.14, 0.6, 0.18, 0.09, 12], [0.82, 0.72, 0.26, 0.09, 16]]
+      ? [[0.9, 0.86, 0.2, 0.09, 10], [0.08, 0.2, 0.13, 0.09, 7], [0.12, 0.93, 0.2, 0.08, 9], [0.5, 1.5, 0.5, 0.3, 14]]
       : [[0.6, 0.1, 0.14, 0.07, 13], [0.93, 0.12, 0.08, 0.06, 7], [0.1, 0.63, 0.12, 0.1, 17], [0.36, 0.83, 0.1, 0.06, 9], [0.8, 0.66, 0.17, 0.13, 30], [0.53, 0.5, 0.07, 0.05, 6]];
     for (const [x, y, rx, ry, n] of groups) {
       for (let i = 0; i < n; i++) {
-        const a = rnd() * TAU, r = Math.sqrt(rnd()), px = (x + Math.cos(a) * r * rx) * W, py = (y + Math.sin(a) * r * ry) * H, big = (5.5 + rnd() * 8) * K * far(py) * (1.1 - 0.35 * r);
+        const a = rnd() * TAU, r = Math.sqrt(rnd()), px = (x + Math.cos(a) * r * rx) * W, py = (y + Math.sin(a) * r * ry) * L, big = (5.5 + rnd() * 8) * K * far(py) * (1.1 - 0.35 * r);
         leaves.push({ x: px, y: py, r: big, notch: rnd() * TAU, tone: rnd() < 0.3 ? 0 : rnd() < 0.62 ? 1 : 2, up: 0 });
         if (rnd() < 0.5) { const l = (18 + rnd() * 34) * K, b = rnd() * TAU; roots.push({ x: px, y: py, dx: Math.cos(b) * l, dy: Math.abs(Math.sin(b)) * l * 0.7 + 4, bend: (rnd() - 0.5) * 34 * K, c: Math.floor(rnd() * 3), p: rnd() * 9 }); }
       }
     }
     leaves.sort((a, b) => a.y - b.y);
     leaves.forEach((l, i) => { if (l.r > 7 * K && i % 6 === 2 && lotus.length < 11) lotus.push({ leaf: l, dx: (rnd() - 0.5) * l.r, big: 0.85 + 0.4 * rnd(), k: lotus.length % 3 }); });
-    const bx = narrow ? 0.9 : 0.9, by = narrow ? 0.34 : 0.47, span = narrow ? 0.14 : 0.1, count = narrow ? 26 : 74;
-    for (let i = 0; i < count; i++) { const u = rnd() * 2 - 1; reeds.push({ x: (bx + u * span) * W, y: (by + rnd() * 0.05) * H, l: (26 + rnd() * 36) * K * (1 - 0.35 * Math.abs(u)), lean: ((rnd() - 0.5) * 13 + u * 7) * K, c: 1 + Math.floor(rnd() * 3), flower: i % 8 === 3, p: rnd() * 9 }); }
+    const bx = narrow ? 0.9 : 0.9, by = narrow ? 0.56 : 0.47, span = narrow ? 0.14 : 0.1, count = narrow ? 26 : 74;
+    for (let i = 0; i < count; i++) { const u = rnd() * 2 - 1; reeds.push({ x: (bx + u * span) * W, y: (by + rnd() * 0.05) * L, l: (26 + rnd() * 36) * K * (narrow ? 0.72 : 1) * (1 - 0.35 * Math.abs(u)), lean: ((rnd() - 0.5) * 13 + u * 7) * K, c: 1 + Math.floor(rnd() * 3), flower: i % 8 === 3, p: rnd() * 9 }); }
     reeds.sort((a, b) => a.y - b.y);
     // Which pixels are hidden from above by leaves.
     cover = new Uint8Array(W * H);
@@ -52,7 +53,7 @@
   const KINDS = [['white', 'red', 0.5], ['gold', 'amber', 0.35], ['white', 'red', 0.62], ['white', 'gold', 0.5], ['red', 'deep', 0.4], ['white', 'red', 0.4], ['gold', 'white', 0.45], ['white', 'deep', 0.5]];
   function stock() {
     fish = KINDS.slice(0, phone ? 5 : 8).map((k, i) => {
-      const a = rnd() * TAU, f = { x: W * (0.2 + 0.6 * rnd()), y: H * (0.35 + 0.45 * rnd()), a, v: 0.6, want: a, long: (25 + rnd() * 10) * K, k, id: i * 17 + 3, beat: rnd() * 9, fear: 0, spine: [] };
+      const a = rnd() * TAU, f = { x: W * (0.2 + 0.6 * rnd()), y: L * (0.35 + 0.45 * rnd()), a, v: 0.6, want: a, long: (25 + rnd() * 10) * K * (phone ? 0.86 : 1), k, id: i * 17 + 3, beat: rnd() * 9, fear: 0, spine: [] };
       for (let j = 0; j < 14; j++) f.spine.push([f.x - Math.cos(a) * j * 2.4 * K, f.y - Math.sin(a) * j * 1.5 * K]);
       f.est = null; return f;
     });
@@ -96,7 +97,7 @@
   // ─── Fish, and the model's estimate of each fish ──────────────────
   function steer(f, others, jitter) {
     f.want += (jitter() - 0.5) * 0.5 * Math.sqrt(D);
-    const mx = W * 0.07, my = H * 0.2, low = H * 0.84;
+    const mx = W * 0.07, my = phone ? 16 * K : H * 0.2, low = phone ? L - 12 * K : H * 0.84;
     if (f.x < mx) f.want = 0; if (f.x > W - mx) f.want = Math.PI;
     if (f.y < my) f.want = Math.PI / 2; if (f.y > low) f.want = -Math.PI / 2;
     for (const o of others) if (o !== f) { const dx = f.x - o.x, dy = (f.y - o.y) * 1.6, d = Math.hypot(dx, dy); if (d < 24 * K && d > 0) f.want += 0.18 * D * Math.sign(Math.sin(Math.atan2(dy, dx) - f.a)); }
@@ -197,12 +198,12 @@
   // ─── Run ──────────────────────────────────────────────────────────
   function step() {
     tick += D;
-    if (rnd() < 0.03 * D) touch(rnd() * W, H * (0.25 + 0.6 * rnd()), 0.9);          // an insect, a drop
+    if (rnd() < 0.03 * D) touch(rnd() * W, L * (0.25 + 0.6 * rnd()), 0.9);          // an insect, a drop
     for (const f of fish) if (f.v > 1.2 * K && !f.hidden && rnd() < D / 3) touch(f.x, f.y, 0.35);
     flow(); swim();
   }
   function resize(r) {
-    const s = grid(r.width), one = unit(r.width); phone = r.width < 620; W = Math.ceil(r.width / one); H = Math.ceil(r.height / one); K = phone ? 1.3 : Math.max(1, W / 360); PW = Math.ceil(r.width / s); PH = Math.ceil(r.height / s);
+    const s = grid(r.width), one = unit(r.width); phone = r.width < 620; W = Math.ceil(r.width / one); H = Math.ceil(r.height / one); K = phone ? 1.3 : Math.max(1, W / 360); const card = document.querySelector('#hidden .card'); L = phone && card ? clamp((r.height - 90 - card.offsetHeight) / one - 4, H * 0.28, H) : H; PW = Math.ceil(r.width / s); PH = Math.ceil(r.height / s);
     cv.width = PW; cv.height = PH; cv.style.width = `${PW * s}px`; cv.style.height = `${PH * s}px`; sheet = make(PW, PH); sg = sheet.getContext('2d'); img = sg.createImageData(PW, PH); buf = new Uint32Array(img.data.buffer);
     gw = W >> 1; gh = H >> 1; [now, old, next] = [0, 1, 2].map(() => new Float32Array(gw * gh)); if (heights) heights.free(); heights = field(gw, gh);
     plant(); stock(); chosen = null; for (let i = 0; i < 120; i++) step();
@@ -223,7 +224,7 @@
   });
   // The fish that the view moves into: one in open water, near the middle.
   let chosen = null;
-  const focus = (hold) => { if (!hold || !chosen) chosen = fish.filter((f) => !f.hidden).sort((a, b) => Math.hypot(a.x - W / 2, a.y - H / 2) - Math.hypot(b.x - W / 2, b.y - H / 2))[0] || fish[0]; const [x, y] = at(chosen, 0.36); return [x, y]; };
-  window.pond = { resize, step, paint, touch, size: () => [W, H], estimates: () => fish.filter((f) => f.est).length };
+  const focus = (hold) => { if (!hold || !chosen) chosen = fish.filter((f) => !f.hidden).sort((a, b) => Math.hypot(a.x - W / 2, a.y - L / 2) - Math.hypot(b.x - W / 2, b.y - L / 2))[0] || fish[0]; const [x, y] = at(chosen, 0.36); return [x, y]; };
+  window.pond = { resize, step, paint, touch, size: () => [W, H], estimates: () => fish.filter((f) => f.est).length, fish: () => fish.map((f) => ({ x: (f.x * cv.clientWidth) / W, y: (f.y * cv.clientHeight) / H, hidden: f.hidden })) };
   set('observe');
 })();
