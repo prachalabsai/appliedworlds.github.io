@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Applied Worlds — Simulation, World Models &amp; Environment Dynamics</title>
-  <meta name="description" content="Original empirical research on world models, agent-environment dynamics, and counterfactual simulation.">
+  <title>Applied Worlds: learned dynamics of living and physical systems</title>
+  <meta name="description" content="Independent research on how models learn the dynamics of living and physical systems from observation, and when such models can guide intervention.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,272 +23,129 @@
   </div>
 </nav>
 
-<!-- ─── Hero ─────────────────────────────────────────────────────── -->
-<div class="hero">
-  <div class="hero-inner">
+<main>
 
-    <div class="hero-left">
-      <span class="eyebrow">Applied Worlds</span>
-      <h1>Simulation,<br>World Models<br>&amp; Environment<br>Dynamics.</h1>
-      <p class="lede">Original, evidence-first research on how environments evolve, how to simulate them faithfully, and how agents learn and decide inside worlds they can never fully model.</p>
-      <div class="hero-cta">
-        <a href="experiments.html" class="btn-primary">Browse Experiments</a>
-        <a href="about.html" class="btn-secondary">Research Threads</a>
-      </div>
-      <div class="signal-bar">
-        <span>Thread I — World Models</span>
-        <span>Thread II — Agent Dynamics</span>
-        <span>Thread III — Counterfactual</span>
-        <span>Launching 2026</span>
-      </div>
+<!-- One object stays on screen and changes as the story moves on (worlds.js). -->
+<div class="story">
+  <div class="track"><canvas id="world" role="img" aria-label="One object made of lines. It begins as a single line, becomes a surface, then closes into a volume with waves moving across it."></canvas></div>
+
+  <section class="chapter first" data-shape="open">
+    <div>
+      <h1>Learning the dynamics of living and physical systems</h1>
+      <p>Applied Worlds studies how models learn the dynamics of a system from observation, and when such models are reliable enough to guide intervention.</p>
     </div>
+  </section>
 
-    <div class="hero-right">
-      <div class="hero-question">
-        <span class="eyebrow">The Question</span>
-        <blockquote>How do we build computational representations of complex environments that are good enough to learn from, plan with, and make decisions in — when the real environment is non-stationary, partially observable, and changes because agents are acting inside it?</blockquote>
-        <ul class="hero-thread-list" style="margin-top: 1.5rem;">
-          <li><span class="tnum">01</span><span class="tname">World Models</span></li>
-          <li><span class="tnum">02</span><span class="tname">Agent-Environment Dynamics</span></li>
-          <li><span class="tnum">03</span><span class="tname">Counterfactual Simulation</span></li>
-        </ul>
-      </div>
-
-      <div class="world-diagram-wrap" style="margin-top: 1.25rem;">
-        <!-- CSS-only world: coordinate axes + environment rings + agent trajectories -->
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Grid lines -->
-          <line x1="0"   y1="100" x2="200" y2="100" stroke="#c8cedd" stroke-width="0.5"/>
-          <line x1="100" y1="0"   x2="100" y2="200" stroke="#c8cedd" stroke-width="0.5"/>
-          <line x1="0"   y1="50"  x2="200" y2="50"  stroke="#dde1ea" stroke-width="0.35"/>
-          <line x1="0"   y1="150" x2="200" y2="150" stroke="#dde1ea" stroke-width="0.35"/>
-          <line x1="50"  y1="0"   x2="50"  y2="200" stroke="#dde1ea" stroke-width="0.35"/>
-          <line x1="150" y1="0"   x2="150" y2="200" stroke="#dde1ea" stroke-width="0.35"/>
-          <!-- Environment rings (outer → inner) -->
-          <circle cx="100" cy="100" r="88" fill="none" stroke="#dde1ea" stroke-width="0.75"/>
-          <circle cx="100" cy="100" r="62" fill="none" stroke="#c8cedd" stroke-width="0.75"/>
-          <circle cx="100" cy="100" r="36" fill="none" stroke="#8aa4e8" stroke-width="0.8" opacity="0.45"/>
-          <!-- World model center -->
-          <circle cx="100" cy="100" r="9"  fill="none" stroke="#2752d8" stroke-width="1.25" opacity="0.55"/>
-          <circle cx="100" cy="100" r="3"  fill="#2752d8" opacity="0.65"/>
-          <!-- Agent 1 (warm) with dashed trajectory -->
-          <circle cx="149" cy="63" r="4" fill="#d45f2e" opacity="0.7"/>
-          <path d="M 149 63 A 62 62 0 0 1 162 100" fill="none" stroke="#d45f2e" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
-          <!-- Agent 2 (blue) with dashed trajectory -->
-          <circle cx="57" cy="142" r="3.5" fill="#2752d8" opacity="0.38"/>
-          <path d="M 57 142 A 50 50 0 0 1 100 157" fill="none" stroke="#2752d8" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.35"/>
-          <!-- Axis ticks -->
-          <line x1="97" y1="38"  x2="103" y2="38"  stroke="#c8cedd" stroke-width="0.75"/>
-          <line x1="97" y1="162" x2="103" y2="162" stroke="#c8cedd" stroke-width="0.75"/>
-          <line x1="38" y1="97"  x2="38"  y2="103" stroke="#c8cedd" stroke-width="0.75"/>
-          <line x1="162" y1="97" x2="162" y2="103" stroke="#c8cedd" stroke-width="0.75"/>
-        </svg>
-      </div>
+  <section class="chapter single" data-shape="line" id="line">
+    <div>
+      <div class="dim">One dimension</div>
+      <h2>Time series</h2>
+      <p>A sensor records one quantity over time, such as cardiac voltage or motor vibration. The state of the system that produced it is not observed directly.</p>
+      <p class="ask"><b>Research question</b>How much of a system's state can be recovered from a single observed variable?</p>
     </div>
+  </section>
 
+  <section class="chapter" data-shape="surface" id="surface">
+    <div>
+      <div class="dim">Two dimensions</div>
+      <h2>Images and video</h2>
+      <p>An image samples a spatial field at one moment, and a video samples it over time. Spatial structure becomes visible, together with the local interactions that drive change.</p>
+      <p class="ask"><b>Research question</b>Does predicting future frames identify the causes of change, or only statistical regularities?</p>
+    </div>
+  </section>
+
+  <section class="chapter" data-shape="volume" id="volume">
+    <div>
+      <div class="dim">Three dimensions</div>
+      <h2>Scenes and volumes</h2>
+      <p>Only part of a three-dimensional scene is visible from any viewpoint. A model must estimate what is occluded and represent its uncertainty about how the scene will evolve.</p>
+      <p class="ask"><b>Research question</b>Do simulated futures reproduce the variability of the real system?</p>
+    </div>
+  </section>
+
+  <section class="chapter" data-shape="rules" id="rules">
+    <div>
+      <h2>Two domains of study</h2>
+      <div class="choice" role="group" aria-label="Choose a domain">
+        <button type="button" data-rule="0" aria-pressed="true">Living systems</button>
+        <button type="button" data-rule="1" aria-pressed="false">Physical systems</button>
+      </div>
+      <p data-for="0">In excitable tissue such as cardiac muscle, a cell that has fired must recover before it can fire again. Waves that collide therefore annihilate.</p>
+      <p data-for="1" hidden>In a linear medium, waves superpose. Waves that collide therefore pass through one another.</p>
+      <p class="ask"><b>Research question</b>Given the same geometry and the same stimulus, can a model infer which law is at work?</p>
+      <p class="source" data-for="0">Simulation: Barkley model of an excitable medium.</p>
+      <p class="source" data-for="1" hidden>Simulation: linear wave equation with light damping.</p>
+    </div>
+  </section>
+
+  <section class="chapter single reduce" data-shape="one" id="one">
+    <div>
+      <h2>Formulation</h2>
+      <p class="eq"><span><i>x</i><sub><i>t</i>+1</sub> = <i>f</i> (<i>x<sub>t</sub></i>, <i>a<sub>t</sub></i>)</span><span><i>y<sub>t</sub></i> = <i>g</i> (<i>x<sub>t</sub></i>)</span></p>
+      <p>The state <i>x</i> evolves under dynamics <i>f</i> and actions <i>a</i>. Only the observations <i>y</i> are available. Noise is omitted for clarity.</p>
+      <dl class="parts">
+        <div><dt>Observation</dt><dd>A partial view of the state, as recorded by sensors.</dd></div>
+        <div><dt>Dynamics</dt><dd>How the state changes from one step to the next.</dd></div>
+        <div><dt>Causality</dt><dd>How the next state would differ under another action.</dd></div>
+        <div><dt>Control</dt><dd>The choice of actions that lead to a desired state.</dd></div>
+        <div><dt>Embodiment</dt><dd>Observing and acting from within the system being learned.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="chapter" data-shape="act" id="act">
+    <div>
+      <h2>Evaluation</h2>
+      <p>A learned model is assessed on three capabilities.</p>
+      <dl class="four">
+        <dt>Explanation</dt><dd>Attribute an observed change to its cause.</dd>
+        <dt>Simulation</dt><dd>Generate futures that match the variability of the real system.</dd>
+        <dt>Intervention</dt><dd>Select actions whose real outcomes agree with the predicted ones.</dd>
+      </dl>
+      <p class="source">Select any point on the figure to apply a stimulus.</p>
+    </div>
+  </section>
+
+  <div class="marks" role="navigation" aria-label="Views">
+    <a href="#line" data-goto="line">1D Time series</a>
+    <a href="#surface" data-goto="surface">2D Images</a>
+    <a href="#volume" data-goto="volume">3D Scenes</a>
   </div>
 </div>
 
-<!-- ─── At a Glance ───────────────────────────────────────────────── -->
-<section>
+<section class="after" id="related">
   <div class="container">
-    <div class="section-header">
-      <span class="section-title">At a Glance</span>
-      <span class="section-count">Overview</span>
-    </div>
-    <div class="glance-grid">
-      <div class="glance-item">
-        <div class="glance-label">Focus</div>
-        <div class="glance-value">Simulation, World Models &amp; Environment Dynamics</div>
-      </div>
-      <div class="glance-item">
-        <div class="glance-label">Research Threads</div>
-        <div class="glance-value">Three — World Models, Agent Dynamics, Counterfactual Simulation</div>
-      </div>
-      <div class="glance-item">
-        <div class="glance-label">Standard</div>
-        <div class="glance-value">Hypothesis → Experiment → Honest Record</div>
-      </div>
-      <div class="glance-item">
-        <div class="glance-label">Release Pattern</div>
-        <div class="glance-value">Experiments when done. No schedule. No calendar pressure.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Research Threads ──────────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <span class="section-title">Research Threads</span>
-      <span class="section-count">Three</span>
-    </div>
-
-    <div class="threads-list">
-
-      <div class="thread">
-        <div class="thread-num">01</div>
-        <div class="thread-body">
-          <div class="thread-label">Thread I</div>
-          <h3>World Models</h3>
-          <p>Learning environment dynamics from observation. How do you learn a latent representation of how a system evolves over time? How do you dream in that latent space to plan without acting in the real world? Builds on a control engineering foundation — state-space models, dynamical systems, stability analysis — reimagined through modern deep learning and physics-informed neural networks.</p>
-          <div class="thread-tags">
-            <span class="tag">Latent Dynamics</span>
-            <span class="tag">Physics-Informed ML</span>
-            <span class="tag">Ha &amp; Schmidhuber</span>
-            <span class="tag">State-Space Models</span>
-            <span class="tag">Model-Based Planning</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="thread">
-        <div class="thread-num">02</div>
-        <div class="thread-body">
-          <div class="thread-label">Thread II</div>
-          <h3>Agent-Environment Dynamics</h3>
-          <p>What happens when agents act inside an environment and the environment changes as a result? In markets, it is reflexivity. In multi-agent RL, it is non-stationarity — every agent's policy is part of every other agent's environment. In social systems, it is the Lucas critique. Experiments involve building simulated environments with multiple adaptive agents and studying what emerges from the feedback loop.</p>
-          <div class="thread-tags">
-            <span class="tag">Reflexivity</span>
-            <span class="tag">Multi-Agent RL</span>
-            <span class="tag">Non-Stationarity</span>
-            <span class="tag">Lucas Critique</span>
-            <span class="tag">Emergence</span>
-            <span class="tag">Causal Inference</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="thread">
-        <div class="thread-num">03</div>
-        <div class="thread-body">
-          <div class="thread-label">Thread III</div>
-          <h3>Counterfactual Simulation</h3>
-          <p>Using simulation to answer "what if?" Structural causal models as simulable world models. The experiments involve building environments where you can intervene, not just observe, and measuring whether counterfactual reasoning actually improves decision-making compared to purely observational methods.</p>
-          <div class="thread-tags">
-            <span class="tag">Counterfactuals</span>
-            <span class="tag">Structural Causal Models</span>
-            <span class="tag">Do-Calculus</span>
-            <span class="tag">Intervention</span>
-            <span class="tag">Decision Quality</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── What Gets Published ───────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <span class="section-title">What Gets Published</span>
-      <span class="section-count">Artifact types</span>
-    </div>
-    <div class="four-col">
-      <div>
-        <div class="item-label">Thread I</div>
-        <div class="item-title">Learned Dynamics</div>
-        <p class="item-text">Training dynamics models, evaluating fidelity, testing model-based planning inside dream environments.</p>
-      </div>
-      <div>
-        <div class="item-label">Thread II</div>
-        <div class="item-title">Multi-Agent Studies</div>
-        <p class="item-text">Building simulated environments with adaptive agents and documenting what emerges from the interaction.</p>
-      </div>
-      <div>
-        <div class="item-label">Thread III</div>
-        <div class="item-title">Counterfactual Reasoning</div>
-        <p class="item-text">Causal simulation versus purely observational methods. Does intervening improve decision quality?</p>
-      </div>
-      <div>
-        <div class="item-label">Across Threads</div>
-        <div class="item-title">Physics-Informed ML</div>
-        <p class="item-text">Hybrid models combining known dynamics with learned components. Environment design studies.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Editorial Boundary ────────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <span class="section-title">Editorial Boundary</span>
-      <span class="section-count">What this is not</span>
-    </div>
-    <div class="editorial-list">
-      <div class="editorial-item">
-        <span class="rule-label">No Learning Notes</span>
-        <span class="rule-text">Not passive study output. If it is not an original experiment, it does not ship.</span>
-      </div>
-      <div class="editorial-item">
-        <span class="rule-label">No Reposting</span>
-        <span class="rule-text">No paper summaries, no blog recaps. Only direct implementation and measurement.</span>
-      </div>
-      <div class="editorial-item">
-        <span class="rule-label">No Tutorials</span>
-        <span class="rule-text">Not an educational resource. Every artifact begins with a hypothesis.</span>
-      </div>
-      <div class="editorial-item">
-        <span class="rule-label">Failures Included</span>
-        <span class="rule-text">Negative results are published alongside successes. The record is the product.</span>
-      </div>
-      <div class="editorial-item">
-        <span class="rule-label">Keep Moving</span>
-        <span class="rule-text">Progress over optics. Completeness over calendar pressure.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Artifact Index ────────────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <span class="section-title">Artifact Index</span>
-      <span class="section-count">All published work</span>
-    </div>
-    <div class="artifact-filters">
-      <a href="#" class="active">All</a>
-      <a href="#">Experiments</a>
-      <a href="#">Articles</a>
-      <a href="#">Notebooks</a>
-      <a href="#">Thread I</a>
-      <a href="#">Thread II</a>
-      <a href="#">Thread III</a>
-    </div>
-    <table class="artifact-table">
-      <thead>
-        <tr>
-          <th>Title</th>
-          <th>Type</th>
-          <th>Thread</th>
-          <th>Status</th>
-          <th>Published</th>
-        </tr>
-      </thead>
+    <h2>Related work</h2>
+    <p class="lead">The formulation connects four active research areas. Each concentrates on a different component. In each, recent work questions whether benchmark performance shows that the underlying dynamics have been learned.</p>
+    <table class="related">
+      <thead><tr><th>Area</th><th>Component studied</th><th>Representative work</th><th>Limitation reported</th></tr></thead>
       <tbody>
-        <tr>
-          <td colspan="5">
-            <div class="empty-state">
-              <p>First experiments arriving 2026</p>
-            </div>
-          </td>
-        </tr>
+        <tr><th scope="row">Joint-embedding predictive architectures (JEPA)</th><td data-l="Component studied">Dynamics <i>f</i> in a learned latent state</td><td data-l="Representative work"><a href="https://arxiv.org/abs/2301.08243">Assran et al., 2023</a>; <a href="https://arxiv.org/abs/2506.09985">Assran et al., 2025</a></td><td data-l="Limitation reported">On common prediction metrics, repeating the latest observation already scores highly (<a href="https://arxiv.org/abs/2611.39709">Surazhsky et al., 2026</a>).</td></tr>
+        <tr><th scope="row">Vision-language-action models (VLA)</th><td data-l="Component studied">Choice of action <i>a</i> from observation <i>y</i> and an instruction</td><td data-l="Representative work"><a href="https://arxiv.org/abs/2307.15818">Brohan et al., 2023</a>; <a href="https://arxiv.org/abs/2504.16054">Physical Intelligence, 2025</a></td><td data-l="Limitation reported">Task success rate does not separate semantic matching from physical generalization (<a href="https://arxiv.org/abs/2606.30686">Chen et al., 2026</a>).</td></tr>
+        <tr><th scope="row">Virtual cell models</th><td data-l="Component studied">Effect of an intervention <i>a</i> on a cellular state <i>x</i></td><td data-l="Representative work"><a href="https://arxiv.org/abs/2409.11654">Bunne et al., 2024</a>; <a href="https://doi.org/10.1038/s41587-023-01905-6">Roohani et al., 2023</a></td><td data-l="Limitation reported">Seven deep learning models did not outperform simple baselines in predicting perturbation effects (<a href="https://doi.org/10.1038/s41592-025-02772-6">Ahlmann-Eltze et al., 2025</a>).</td></tr>
+        <tr><th scope="row">Generative and 3D world models</th><td data-l="Component studied">Scene state <i>x</i> and observation function <i>g</i></td><td data-l="Representative work"><a href="https://doi.org/10.1145/3592433">Kerbl et al., 2023</a>; <a href="https://arxiv.org/abs/2405.12399">Alonso et al., 2024</a></td><td data-l="Limitation reported">Video diffusion models did not extrapolate physical laws beyond the training distribution (<a href="https://arxiv.org/abs/2411.02385">Kang et al., 2024</a>).</td></tr>
       </tbody>
     </table>
+    <p class="ask"><b>Shared research question</b>What evidence is sufficient to show that a model has learned the dynamics of a system, and not only the statistics of its benchmark?</p>
   </div>
 </section>
+
+<section class="after">
+  <div class="container">
+    <h2>Status</h2>
+    <p>This research is at an early stage and no results have been published. The figure on this page is a simulation that illustrates the research questions. Completed experiments will be reported regardless of outcome.</p>
+    <a href="experiments.html" class="btn-primary">View experiments</a>
+  </div>
+</section>
+
+</main>
 
 <!-- ─── Footer ───────────────────────────────────────────────────── -->
 <footer>
   <div class="footer-inner">
     <div>
       <div class="footer-brand">Applied Worlds</div>
-      <div class="footer-meta">Part of the Applied research ecosystem</div>
+      <div class="footer-meta">Independent research</div>
     </div>
     <nav class="footer-links">
       <a href="experiments.html">Experiments</a>
@@ -299,5 +156,6 @@
   </div>
 </footer>
 
+<script src="worlds.js"></script>
 </body>
 </html>

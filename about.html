@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — Applied Worlds</title>
-  <meta name="description" content="About Applied Worlds — the research initiative, its three threads, and the questions it pursues.">
+  <meta name="description" content="Scope, domains and editorial policy of Applied Worlds, independent research on learned dynamics.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -27,154 +27,63 @@
 <section style="margin-top: 3.5rem;">
   <div class="container">
     <span class="eyebrow">About</span>
-    <h1 style="margin-top: 0.85rem; max-width: 24ch;">Research in simulation, world models, and environment dynamics.</h1>
-    <p class="lede">Applied Worlds publishes original, empirical work on how environments evolve, how to simulate them faithfully, and how agents learn and decide inside complex systems.</p>
+    <h1 style="margin-top: 0.85rem; max-width: 22ch;">Research on learned dynamics in living and physical systems</h1>
+    <p class="lede">Applied Worlds studies how models learn the dynamics of a system from observation, and when such models can support explanation, simulation and intervention.</p>
   </div>
 </section>
 
-<!-- ─── Mission ───────────────────────────────────────────────────── -->
+<!-- ─── Scope ─────────────────────────────────────────────────────── -->
 <section>
   <div class="container">
-    <p class="prose">Financial markets, multi-agent environments, and physical systems under adaptive control share a common structure: they are non-stationary, partially observable, and endogenously shaped by the agents acting inside them. Building computational representations that are good enough to learn from, plan with, and decide inside is the problem all three research threads address.</p>
-    <p class="prose" style="margin-top: 1.25rem;">Each artifact follows the same structure: a hypothesis, an experiment, an implementation, and a published record of results — including failures. Negative results are published alongside positive ones.</p>
-    <p class="prose" style="margin-top: 1.25rem;">Applied Worlds is the Systems leg of a three-site research ecosystem. It connects to Applied Markets — how agents behave in financial environments — and Applied Models — how neural representations form internally. The three questions are complementary: Systems &times; Behavior &times; Intelligence.</p>
+    <div class="section-header"><h2 class="section-title">Scope</h2></div>
+    <p class="prose">Living and physical systems differ in scale, in regularity, and in how well their governing laws are known. They share a common structure: a state that is only partly observed, dynamics that carry it forward, and a response to intervention. This work treats signal analysis, dynamical systems, causal inference and control as parts of a single problem.</p>
+    <p class="prose" style="margin-top: 1.25rem;">The research proceeds from time series, to images and video, to three-dimensional scenes. At each stage, a model is evaluated on whether it can explain observed change, simulate plausible futures, and support the choice of action.</p>
   </div>
 </section>
 
-<!-- ─── Research Threads ──────────────────────────────────────────── -->
+<!-- ─── Domains ───────────────────────────────────────────────────── -->
 <section>
   <div class="container">
-    <div class="section-header">
-      <span class="section-title">Research Threads</span>
-      <span class="section-count">Three</span>
-    </div>
-
-    <div class="threads-list">
-
-      <div class="thread">
-        <div class="thread-num">01</div>
-        <div class="thread-body">
-          <div class="thread-label">Thread I</div>
-          <h3>World Models</h3>
-          <p>Learning a latent representation of how a system evolves — then planning in that space without acting in the real environment. Covers learned dynamics models, physics-informed hybrid architectures that combine known structure with learned components, and model-based planning inside simulated environments.</p>
-          <div class="thread-tags">
-            <span class="tag">Latent Dynamics</span>
-            <span class="tag">Dreamer</span>
-            <span class="tag">Physics-Informed Neural Networks</span>
-            <span class="tag">State-Space Models</span>
-            <span class="tag">Model-Based Planning</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="thread">
-        <div class="thread-num">02</div>
-        <div class="thread-body">
-          <div class="thread-label">Thread II</div>
-          <h3>Agent-Environment Dynamics</h3>
-          <p>When an agent acts, the environment changes — which changes the agent's next observation, which shapes the agent's next action. In markets this is reflexivity. In multi-agent RL this is non-stationarity — every agent's policy is part of every other agent's environment. In macroeconomics this is the Lucas critique. Experiments involve building simulated environments with multiple adaptive agents and studying what emerges from the feedback loop.</p>
-          <div class="thread-tags">
-            <span class="tag">Reflexivity</span>
-            <span class="tag">Multi-Agent RL</span>
-            <span class="tag">Non-Stationarity</span>
-            <span class="tag">Lucas Critique</span>
-            <span class="tag">Emergence</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="thread">
-        <div class="thread-num">03</div>
-        <div class="thread-body">
-          <div class="thread-label">Thread III</div>
-          <h3>Counterfactual Simulation</h3>
-          <p>Simulation is only useful if you can intervene inside it, not just run it forward. Structural causal models provide the formal language for "what if?" — and when encoded as simulable environments, they allow measurement of whether counterfactual reasoning improves decisions compared to purely observational baselines.</p>
-          <div class="thread-tags">
-            <span class="tag">Structural Causal Models</span>
-            <span class="tag">Do-Calculus</span>
-            <span class="tag">Intervention</span>
-            <span class="tag">Counterfactual Reasoning</span>
-            <span class="tag">Decision Quality</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ─── What Gets Published ───────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <span class="section-title">What Gets Published</span>
-      <span class="section-count">Artifact types</span>
-    </div>
-    <div class="four-col">
-      <div>
-        <div class="item-label">Experiments</div>
-        <div class="item-title">Computational Studies</div>
-        <p class="item-text">Implementation, training run, evaluation, results. Reproducible where possible, honest about limitations always.</p>
-      </div>
-      <div>
-        <div class="item-label">Articles</div>
-        <div class="item-title">Analytical Pieces</div>
-        <p class="item-text">Longer-form writing where an experiment alone does not tell the full story. Always grounded in results.</p>
-      </div>
-      <div>
-        <div class="item-label">Notebooks</div>
-        <div class="item-title">Interactive Code</div>
-        <p class="item-text">Executable walkthroughs of methods and implementations. Not tutorials — structured explorations.</p>
-      </div>
-      <div>
-        <div class="item-label">Always</div>
-        <div class="item-title">Failures Included</div>
-        <p class="item-text">Negative results ship alongside positive ones. The record of what was tried is as valuable as what worked.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Editorial Boundary ────────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <span class="section-title">Editorial Boundary</span>
-      <span class="section-count">Rules</span>
-    </div>
+    <div class="section-header"><h2 class="section-title">Domains</h2></div>
     <div class="editorial-list">
-      <div class="editorial-item">
-        <span class="rule-label">No Learning Notes</span>
-        <span class="rule-text">Not passive study output. Course notes, reading reflections, and literature summaries do not belong here.</span>
-      </div>
-      <div class="editorial-item">
-        <span class="rule-label">No Reposting</span>
-        <span class="rule-text">No paper summaries, no blog recaps. Every artifact is original work built on direct implementation.</span>
-      </div>
-      <div class="editorial-item">
-        <span class="rule-label">No Tutorials</span>
-        <span class="rule-text">Applied Worlds is not a teaching resource. Every artifact starts with a hypothesis, not an explanation.</span>
-      </div>
-      <div class="editorial-item">
-        <span class="rule-label">Failures Published</span>
-        <span class="rule-text">If the experiment does not work, that is published too. The record is the product.</span>
-      </div>
-      <div class="editorial-item">
-        <span class="rule-label">Keep Moving</span>
-        <span class="rule-text">Progress over optics. There is no content calendar. Artifacts ship when the experiment is done.</span>
-      </div>
+      <div class="editorial-item"><span class="rule-label">Living systems</span><span class="rule-text">Cells, tissues and organisms regulate themselves, recover and adapt. Much of their state cannot be measured directly, and the effect of an intervention can depend on when it is applied.</span></div>
+      <div class="editorial-item"><span class="rule-label">Physical systems</span><span class="rule-text">Motion, heat, waves and engineered systems follow laws that are often partly known. The aim is to learn what the known laws leave unexplained, and to use the result for prediction and control.</span></div>
     </div>
   </div>
 </section>
 
-<!-- ─── Behind the Work ───────────────────────────────────────────── -->
+<!-- ─── Publications ──────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header"><h2 class="section-title">Publications</h2></div>
+    <div class="editorial-list">
+      <div class="editorial-item"><span class="rule-label">Experiments</span><span class="rule-text">Computational studies that report a research question, a baseline, a method, an evaluation and a result.</span></div>
+      <div class="editorial-item"><span class="rule-label">Articles</span><span class="rule-text">Extended analysis that interprets published experiments in the context of prior work.</span></div>
+      <div class="editorial-item"><span class="rule-label">Notebooks</span><span class="rule-text">Executable records of methods, configurations and evaluations.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Editorial policy ──────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header"><h2 class="section-title">Editorial policy</h2></div>
+    <div class="editorial-list">
+      <div class="editorial-item"><span class="rule-label">Original work</span><span class="rule-text">Every item reports original implementation and measurement. Course notes, paper summaries and tutorials are not published.</span></div>
+      <div class="editorial-item"><span class="rule-label">Negative results</span><span class="rule-text">Unsuccessful experiments are reported in the same detail as successful ones.</span></div>
+      <div class="editorial-item"><span class="rule-label">Limitations</span><span class="rule-text">Assumptions, failure cases and uncertainty are stated with each result.</span></div>
+      <div class="editorial-item"><span class="rule-label">Reproducibility</span><span class="rule-text">Code and configuration accompany each result where possible.</span></div>
+      <div class="editorial-item"><span class="rule-label">Schedule</span><span class="rule-text">Work is published when it is complete.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Related projects ──────────────────────────────────────────── -->
 <section style="margin-bottom: 3rem;">
   <div class="container">
-    <div class="section-header">
-      <span class="section-title">Behind the Work</span>
-    </div>
-    <p class="prose">Applied Worlds is a personal initiative. Other projects from the same desk: <a href="https://prachalabs.com" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;">Prachalabs.com</a> — products and tools, including Rewire — and <a href="https://pracha.me" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;">Pracha.me</a> — personal site and broader writing.</p>
+    <div class="section-header"><h2 class="section-title">Related projects</h2></div>
+    <p class="prose">Applied Worlds is a personal research initiative and one of three related sites. Applied Markets examines how agents behave in financial markets. Applied Models examines how neural networks form internal representations.</p>
+    <p class="prose" style="margin-top: 1.25rem;">Other projects: <a href="https://prachalabs.com" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;">Prachalabs.com</a>, products and tools including Rewire, and <a href="https://pracha.me" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;">Pracha.me</a>, personal site and writing.</p>
   </div>
 </section>
 
@@ -183,7 +92,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-brand">Applied Worlds</div>
-      <div class="footer-meta">Part of the Applied research ecosystem</div>
+      <div class="footer-meta">Independent research</div>
     </div>
     <nav class="footer-links">
       <a href="experiments.html">Experiments</a>
